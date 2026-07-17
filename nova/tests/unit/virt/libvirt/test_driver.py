@@ -8246,6 +8246,11 @@ class LibvirtConnTestCase(test.NoDBTestCase,
 
         self.assertEqual(TEST_AMOUNT_OF_PCIE_SLOTS, num_ports)
 
+        self.assertIsInstance(cfg.sysinfo,
+                              vconfig.LibvirtConfigGuestSysinfo)
+        self.assertIsInstance(cfg.os_smbios,
+                              vconfig.LibvirtConfigGuestSMBIOS)
+
     @mock.patch.object(libvirt_driver.LibvirtDriver,
                        "_get_guest_storage_config")
     @mock.patch.object(libvirt_driver.LibvirtDriver, "_has_numa_support")

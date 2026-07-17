@@ -7118,7 +7118,8 @@ class LibvirtDriver(driver.ComputeDriver):
                 # If emulating, downgrade to qemu
                 guest.virt_type = "qemu"
 
-            if arch in (fields.Architecture.I686, fields.Architecture.X86_64):
+            if arch in (fields.Architecture.I686, fields.Architecture.X86_64,
+                        fields.Architecture.AARCH64):
                 guest.sysinfo = self._get_guest_config_sysinfo(instance)
                 guest.os_smbios = vconfig.LibvirtConfigGuestSMBIOS()
 
